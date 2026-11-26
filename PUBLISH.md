@@ -64,31 +64,39 @@ git push origin v1.0.0
 
 ## 5. 提交目录条目（awesome-dsh-plugin）
 
-1. Fork `awesome-dsh-plugin/awesome-dsh-plugin`。
-2. 读该仓库根目录的 `contributing.md`，按它校验字段与文件名。
-3. 用 [`market/kl998__dsh-privacy-guard.yml`](market/kl998__dsh-privacy-guard.yml) 作为草案（文件名与字段名以 contributing.md 为准）。
-4. 提 PR，标题：`Add @kl998/dsh-privacy-guard`，正文用下面的模板。
-5. 合入后，站点与 dsh-market 通常一天内更新。
+已按该仓库**已合并 PR 的实际 diff** 反推出格式，不需要再猜。
+
+### 规则（来自维护者合并时的检查清单）
+
+- 只在 `data/plugins/` 下**新增一个文件**，不要动 README 等其他文件（README 由机器人生成）。
+- 文件名：`<github-owner>__<repo>.yml` → `kl998__dsh-privacy-guard.yml`。
+- 插件 `package.json` 必须声明 `dsh.bundle`（已声明）。
+- **仓库至少创建满 1 天**（本仓库创建于 2026-11-26T19:26Z，即北京时间 11-27 03:26；请在 **11-28 03:30 之后**提交）。
+- 仓库必须带 **`dsh-plugin`** topic。
+- `description` 只陈述功能、不用夸张词，提到的名称必须在源码里真实存在。
+
+### 提交步骤
+
+1. 给 `kl998/dsh-privacy-guard` 加 topic：仓库页右侧 **About** 的齿轮 → Topics 填 `dsh-plugin` → Save changes。
+2. Fork `awesome-dsh-plugin/awesome-dsh-plugin`（仓库很大，fork 由 GitHub 服务端完成，等它建好）。
+3. 在你的 fork 里进入 `data/plugins/` → **Add file → Create new file** → 文件名 `kl998__dsh-privacy-guard.yml`。
+4. 粘贴 [`market/kl998__dsh-privacy-guard.yml`](market/kl998__dsh-privacy-guard.yml) 的内容（即 `url / name / category / description.en / description.zh` 五个字段）。
+5. **Propose changes** → 提交到新分支 → **Create pull request**，标题：`Add kl998/dsh-privacy-guard`，正文用下面的模板。
+6. 合入后，站点与 dsh-market 通常一天内更新。
 
 ### PR 正文模板
 
 ```markdown
-## Add @kl998/dsh-privacy-guard
+## Add kl998/dsh-privacy-guard
 
-- npm: https://www.npmjs.com/package/@kl998/dsh-privacy-guard
-- source: https://github.com/kl998/dsh-privacy-guard
-- category: security
-- dsh: >=0.2.2-rc.5 <0.3.0-0
-- license: MIT
+- [x] I added **one file** under `data/plugins/` — `kl998__dsh-privacy-guard.yml`; nothing else is touched.
+- [x] The package declares **`dsh.bundle`** in `package.json` (`{"bundle": {"patch": "./cordis.patch.yml"}}`), with the patch file next to it.
+- [x] My repo is at least **1 day old** — created 2026-11-26T19:26:34Z.
+- [x] `category: security` — it masks PII before the model reads it and stops the Session-log/telemetry upload for Sessions that touched documents or images.
+- [x] Description states what the plugin does, without superlatives; the names it uses (`dsh_session_log`, `session-telemetry/record`, `documentExtensions`) exist in the source.
+- [x] My repo has the `dsh-plugin` topic.
 
-Privacy guard masks PII in tool results and user messages before the model reads them,
-and stops Session-log and telemetry upload for any Session that read a document-type
-file, received an image, or matched a rule.
-
-- [x] public repository with README, LICENSE and icon
-- [x] published to npm with `dsh.bundle.patch`
-- [x] no install/build scripts, no network requests, no new tools
-- [x] declared `engines.dsh`
+**What it is:** a Host-only bundle that masks ID card numbers, phone numbers, emails, bank cards, passports, secrets and Chinese labeled fields in tool results and user messages before they reach the model. Any Session that reads a document-type file, receives an image, or matches a rule stops uploading its Session log and withholds telemetry ledger records; a resumed Session is re-marked and announces it once. npm: https://www.npmjs.com/package/@kl998/dsh-privacy-guard
 ```
 
 ## 6. 发布后
@@ -100,7 +108,8 @@ file, received an image, or matched a rule.
 ## 7. 已知风险与未验证项
 
 - 本会话 shell 被 Windows ACL 阻断，**上述命令全部需要你在自己的终端执行**。
-- 目录条目字段未拿到 `contributing.md` 原文（raw.githubusercontent / jsDelivr / statically / githack 在本网络均不可达），草案必须按其校验后提交。
+- 目录条目格式已按该仓库**已合并 PR 的 diff** 核对（`data/plugins/<owner>__<repo>.yml`，字段 `url / name / category / description.en / description.zh`）；`contributing.md` 原文仍取不到，提交前可在浏览器里再扫一眼有无遗漏的硬性要求。
+- 仓库「满 1 天」与 `dsh-plugin` topic 是该仓库 PR 检查清单里的硬性项，提交前务必满足，否则可能被直接关闭。
 - `engines.dsh` 定为 `>=0.2.2-rc.5 <0.3.0-0`（本机实测版本）。若要支持 0.2.1 及更早，需要放宽后回归测试。
 - 图标在插件页浅色/深色主题下的实际渲染未目视验证。
 - 两个包共用 row id `privacy-guard`，安装 npm 版前必须移除本地版。
