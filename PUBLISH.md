@@ -5,7 +5,7 @@
 - 市场：dsh-market（目录来自 awesome-dsh-plugin）
 - 许可证：MIT
 
-本目录是**发布副本**。已安装的 `@local/dsh-privacy-guard`（`D:\DeepSeek Harness\office\privacy-guard`）保持不动，运行时文件由同步脚本复制进来。
+本目录是**发布源**（已发布到 npm 与 GitHub）。本机安装的 `@local/dsh-privacy-guard`（`D:\DeepSeek Harness\office\privacy-guard`）是发布前的旧快照，不要再用它覆盖本目录。
 
 ## 0. 一次性前置
 
@@ -13,17 +13,16 @@
 - **npm**：`npm login`，并确认 `npm whoami` 输出 `kl998`（scope `@kl998` 必须是你的用户名）。`npm view @kl998/dsh-privacy-guard` 目前 404，名字可用。
 - **许可证**：MIT，已放入 `LICENSE`。
 
-## 1. 同步运行时文件并校验
+## 1. 改代码并校验
+
+仓库已包含全部运行时文件（`index.js`、`locale/`、`icon.svg`），**本仓库就是唯一源码**。改完代码后：
 
 ```powershell
-pwsh -File .\sync-from-local.ps1
 node --check index.js
 npm pack --dry-run
 ```
 
 `npm pack --dry-run` 应列出：`package.json`、`index.js`、`cordis.patch.yml`、`locale/en.json`、`locale/zh.json`、`icon.svg`、`README.md`、`LICENSE`、`CHANGELOG.md`。
-
-> 同步脚本只复制 `index.js`、`icon.svg`、`locale/*.json`；其余文件以本目录为准。脚本顶部的 `$source` 指向本机已安装的插件目录。
 
 ## 2. 建仓并推送
 
