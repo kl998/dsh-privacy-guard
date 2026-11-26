@@ -1,0 +1,6 @@
+node_modules/
+*.tgz
+.DS_Store
+Thumbs.db
+# Superseded catalog-entry stub; the real draft is market/kl998__dsh-privacy-guard.yml
+market/k2h__dsh-privacy-guard.yml

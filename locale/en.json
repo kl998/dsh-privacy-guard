@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Privacy guard",
+    "description": "Masks ID card numbers, phone numbers, emails, bank cards, passports, secrets, and Chinese labeled fields in tool results and user messages before the model reads them. More importantly, whenever a Session reads a document-type file, receives an image, or matches a rule, it stops uploading the Session log and withholds telemetry records, so privacy the rules did not recognize (names or salaries in prose) still cannot leave through that channel; a resumed Session is re-marked and announces it on its first message. Text inside images and unlabeled text are not masked and may still reach the model, model requests still carry the masked content, and history recorded before activation is not rewritten. Tune rules, extensions, and policies in the privacy-guard config, and turn the bundle off in Plugins to stop it."
+  }
+}

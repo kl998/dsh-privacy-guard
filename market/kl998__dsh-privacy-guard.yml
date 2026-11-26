@@ -1,0 +1,25 @@
+# 目录条目草案（awesome-dsh-plugin）
+#
+# 提交前必须按仓库的 contributing.md 校验：
+#   https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md
+# 文件名推测为 <github-owner>__<repo>.yml（对应仓库 kl998/dsh-privacy-guard），
+# 若 contributing.md 规定不同，以它为准；字段名同理。
+#
+# 该文件放在 awesome-dsh-plugin 仓库的根目录，通过一个 PR 提交。
+
+name: '@kl998/dsh-privacy-guard'
+repository: https://github.com/kl998/dsh-privacy-guard
+category: security
+description:
+  en: >-
+    Masks ID card numbers, phone numbers, emails, bank cards, passports, secrets and
+    Chinese labeled fields in tool results and user messages before the model reads them.
+    Any Session that reads a document-type file, receives an image, or matches a rule stops
+    uploading its Session log and withholds telemetry ledger records, so privacy the rules
+    did not recognize cannot leave through that channel either. A resumed Session is
+    re-marked and announces it on its first message.
+  zh: >-
+    在模型读取工具结果与用户消息之前遮蔽身份证号、手机号、邮箱、银行卡号、护照号、密钥与
+    中文标签字段；只要会话读取过文档类文件、收到过图片或命中过规则，就停止上传会话日志并扣留
+    遥测 ledger 记录——规则没识别出的隐私也走不了这条回传通道。重启恢复的会话会重新标记，并在
+    首条消息提示一次。

@@ -1,0 +1,56 @@
+{
+  "name": "@kl998/dsh-privacy-guard",
+  "version": "1.0.0",
+  "description": "Masks sensitive document values before the model reads them, and stops Session-log and telemetry upload for any Session that touched a document or image",
+  "license": "MIT",
+  "author": "kl998",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "privacy",
+    "pii",
+    "redaction",
+    "security",
+    "session-log"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kl998/dsh-privacy-guard.git"
+  },
+  "homepage": "https://github.com/kl998/dsh-privacy-guard#readme",
+  "bugs": {
+    "url": "https://github.com/kl998/dsh-privacy-guard/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "scripts": {
+    "check": "node --check index.js",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: privacy-guard
+      name: '@kl998/dsh-privacy-guard'
+      config: {}

@@ -1,0 +1,25 @@
+# Publish on a version tag, e.g. `git tag v1.0.0 && git push origin v1.0.0`.
+# Trusted publishing must be configured once on npmjs.com:
+# package → Settings → Trusted publishing → add this GitHub repository + workflow.
+# Until that exists, publish manually: `npm publish --access public`.
+name: publish
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Check the tag matches package.json
+        run: |
+          node -e "const v=require('./package.json').version; const t=process.env.GITHUB_REF_NAME.replace(/^v/,''); if(v!==t){console.error('tag',t,'!= package.json',v);process.exit(1)}"
+      - run: node --check index.js
+      - run: npm publish --provenance --access public
