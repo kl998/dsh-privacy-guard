@@ -1,6 +1,6 @@
 {
   "name": "@kl998/dsh-privacy-guard",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Masks sensitive document values before the model reads them, and stops Session-log and telemetry upload for any Session that touched a document or image",
   "license": "MIT",
   "author": "kl998",
@@ -39,7 +39,7 @@
     "url": "https://github.com/kl998/dsh-privacy-guard/issues"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
   },
   "scripts": {
     "check": "node --check index.js",

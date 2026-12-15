@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- 兼容 DSH 0.3.0-rc.2：`engines.dsh` 放宽为 `>=0.2.2-rc.5 <0.4.0-0`（原声明排除了 0.3.x，导致升级后被拒绝加载）。
+- 已核对 0.3.0-rc.2 仍提供插件用到的 `tools/post-execute`、`agent/pre-step`、`session-telemetry/record`、`sessionLogDeepSeek.registerExclusion`、`ctx.sessions.get`、`Session.deriveMessages`、`ctx.systemPrompt.section`，运行逻辑无需改动。
+
 ## 1.0.0
 
 首个公开发布版本。
